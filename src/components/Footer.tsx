@@ -190,7 +190,7 @@ const Footer = () => {
               <p className="mt-2 flex flex-wrap items-center justify-center gap-1.5 text-xs text-gray-500 md:justify-start">
                 Made with
                 <Heart className="h-3.5 w-3.5 fill-red-500 text-red-500" />
-                by Prathamesh and YENOVA GAMING
+                by Prathamesh and Pranavdeep Singh
               </p>
 
             </div>
