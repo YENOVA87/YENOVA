@@ -15,20 +15,21 @@ import {
 
 const businessEmail = 'yenovagaming@gmail.com';
 
+
 const socialLinks = [
   {
     icon: MessageCircle,
     label: 'Discord',
-    description: 'Join the community',
-    link: '',
+    description: 'Join the YENOVA community',
+    link: 'https://discord.gg/wJdrDXs4wB',
     color: 'text-indigo-400',
     background: 'bg-indigo-500/10',
   },
   {
     icon: Instagram,
     label: 'Instagram',
-    description: 'Follow my updates',
-    link: '',
+    description: 'Follow @yenova_gaming06',
+    link: 'https://www.instagram.com/yenova_gaming06/',
     color: 'text-pink-400',
     background: 'bg-pink-500/10',
   },
@@ -41,6 +42,7 @@ const socialLinks = [
     background: 'bg-red-500/10',
   },
 ];
+
 
 const Contact = () => {
   const reduceMotion = useReducedMotion();

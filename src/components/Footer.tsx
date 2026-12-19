@@ -3,6 +3,8 @@ import {
   Gamepad2,
   Heart,
   Youtube,
+  Instagram,
+  MessageCircle,
   Mail,
   ArrowUp,
   ArrowUpRight,
@@ -57,21 +59,50 @@ const Footer = () => {
               moments.
             </p>
 
-            <div className="mt-6 flex items-center gap-3">
+            {/* Social media icons */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
 
+              {/* YouTube */}
               <a
                 href="https://www.youtube.com/@YENOVAGAMING-06"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube channel"
+                title="YouTube"
                 className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10 text-red-400 transition-colors hover:bg-red-500 hover:text-white"
               >
                 <Youtube className="h-5 w-5" />
               </a>
 
+              {/* Instagram */}
+              <a
+                href="https://www.instagram.com/yenova_gaming06/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram profile"
+                title="Instagram"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-pink-500/20 bg-pink-500/10 text-pink-400 transition-colors hover:bg-pink-600 hover:text-white"
+              >
+                <Instagram className="h-5 w-5" />
+              </a>
+
+              {/* Discord */}
+              <a
+                href="https://discord.gg/wJdrDXs4wB"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Join Discord server"
+                title="Discord"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-indigo-500/20 bg-indigo-500/10 text-indigo-400 transition-colors hover:bg-indigo-600 hover:text-white"
+              >
+                <MessageCircle className="h-5 w-5" />
+              </a>
+
+              {/* Email */}
               <a
                 href="mailto:yenovagaming@gmail.com"
                 aria-label="Email YENOVA Gaming"
+                title="Email"
                 className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-400 transition-colors hover:bg-purple-600 hover:text-white"
               >
                 <Mail className="h-5 w-5" />
@@ -103,27 +134,43 @@ const Footer = () => {
             </nav>
           </div>
 
-          {/* YouTube community */}
+          {/* Community */}
           <div>
             <h3 className="mb-5 text-sm font-bold uppercase tracking-widest text-white">
               Join the Community
             </h3>
 
             <p className="mb-5 text-sm leading-relaxed text-gray-400">
-              Subscribe to stay updated with my latest
-              videos and live streams.
+              Stay connected with YENOVA Gaming.
+              Watch the latest videos, follow updates
+              and join our Discord community.
             </p>
 
-            <a
-              href="https://www.youtube.com/@YENOVAGAMING-06"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gaming-button inline-flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-3.5 text-sm font-semibold text-white"
-            >
-              <Youtube className="h-5 w-5" />
-              Subscribe Now
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+            <div className="flex flex-col items-start gap-3">
+
+              <a
+                href="https://www.youtube.com/@YENOVAGAMING-06"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gaming-button inline-flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-3.5 text-sm font-semibold text-white"
+              >
+                <Youtube className="h-5 w-5" />
+                Subscribe Now
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+
+              <a
+                href="https://discord.gg/wJdrDXs4wB"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-3 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-5 py-3.5 text-sm font-semibold text-indigo-300 transition-colors hover:bg-indigo-500/20"
+              >
+                <MessageCircle className="h-5 w-5" />
+                Join Discord
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+
+            </div>
           </div>
 
         </div>

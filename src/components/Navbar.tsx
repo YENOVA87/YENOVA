@@ -6,7 +6,14 @@ import {
   useReducedMotion,
 } from 'framer-motion';
 
-import { Menu, X, Gamepad2 } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Gamepad2,
+  Instagram,
+  Youtube,
+  MessageCircle,
+} from 'lucide-react';
 
 const menuItems = [
   { name: 'Home', id: 'home' },
@@ -16,8 +23,30 @@ const menuItems = [
   { name: 'Contact', id: 'contact' },
 ];
 
+const socialLinks = [
+  {
+    name: 'Instagram',
+    icon: Instagram,
+    link: 'https://www.instagram.com/yenova_gaming06/',
+    color: 'hover:text-pink-400',
+  },
+  {
+    name: 'Discord',
+    icon: MessageCircle,
+    link: 'https://discord.gg/wJdrDXs4wB',
+    color: 'hover:text-indigo-400',
+  },
+  {
+    name: 'YouTube',
+    icon: Youtube,
+    link: 'https://www.youtube.com/@YENOVAGAMING-06',
+    color: 'hover:text-red-400',
+  },
+];
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] =
     useState(false);
 
@@ -51,7 +80,7 @@ const Navbar = () => {
     };
   }, []);
 
-  // Efficient active section detection
+  // Active section detection
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -100,7 +129,10 @@ const Navbar = () => {
     <motion.nav
       initial={reduceMotion ? false : { y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: 'easeOut' }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.45,
+        ease: 'easeOut',
+      }}
       aria-label="Main navigation"
       className={`fixed inset-x-0 top-0 z-50 border-b
         transition-colors duration-300 ${
@@ -131,7 +163,7 @@ const Navbar = () => {
           </a>
 
           {/* Desktop navigation */}
-          <div className="hidden items-center gap-7 md:flex">
+          <div className="hidden items-center gap-7 lg:flex">
             {menuItems.map(({ name, id }) => (
               <a
                 key={id}
@@ -159,6 +191,27 @@ const Navbar = () => {
             ))}
           </div>
 
+          {/* Desktop social media icons */}
+          <div className="hidden items-center gap-3 border-l border-white/10 pl-6 lg:flex">
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
+
+              return (
+                <a
+                  key={social.name}
+                  href={social.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  title={social.name}
+                  className={`flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-gray-400 transition-colors duration-200 hover:border-purple-500/30 hover:bg-purple-500/10 ${social.color}`}
+                >
+                  <Icon className="h-5 w-5" />
+                </a>
+              );
+            })}
+          </div>
+
           {/* Mobile menu button */}
           <button
             type="button"
@@ -170,7 +223,7 @@ const Navbar = () => {
             onClick={() =>
               setIsMobileMenuOpen((previous) => !previous)
             }
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-200 transition-colors hover:bg-purple-500/20 md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-200 transition-colors hover:bg-purple-500/20 lg:hidden"
           >
             {isMobileMenuOpen ? (
               <X size={24} />
@@ -181,7 +234,7 @@ const Navbar = () => {
 
         </div>
 
-        {/* Lightweight mobile navigation */}
+        {/* Mobile navigation */}
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
@@ -198,16 +251,14 @@ const Navbar = () => {
                 duration: reduceMotion ? 0 : 0.2,
                 ease: 'easeOut',
               }}
-              className="absolute inset-x-0 top-full border-b border-purple-500/20 bg-[#080810] px-5 pb-5 pt-2 md:hidden"
+              className="absolute inset-x-0 top-full border-b border-purple-500/20 bg-[#080810] px-5 pb-5 pt-2 lg:hidden"
             >
               <div className="flex flex-col gap-2">
                 {menuItems.map(({ name, id }) => (
                   <a
                     key={id}
                     href={`#${id}`}
-                    onClick={() =>
-                      handleScrollToSection(id)
-                    }
+                    onClick={() => handleScrollToSection(id)}
                     aria-current={
                       activeSection === id
                         ? 'location'
@@ -222,6 +273,35 @@ const Navbar = () => {
                     {name}
                   </a>
                 ))}
+              </div>
+
+              {/* Mobile social media links */}
+              <div className="mt-5 border-t border-white/10 pt-5">
+
+                <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-gray-500">
+                  Follow YENOVA
+                </p>
+
+                <div className="flex items-center justify-center gap-4">
+                  {socialLinks.map((social) => {
+                    const Icon = social.icon;
+
+                    return (
+                      <a
+                        key={social.name}
+                        href={social.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.name}
+                        title={social.name}
+                        className={`flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-colors hover:bg-purple-500/10 ${social.color}`}
+                      >
+                        <Icon className="h-6 w-6" />
+                      </a>
+                    );
+                  })}
+                </div>
+
               </div>
             </motion.div>
           )}
