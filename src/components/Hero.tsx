@@ -1,231 +1,202 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Twitch, Youtube, ChevronDown } from 'lucide-react';
-import { useInView } from 'react-intersection-observer';
-import logo from '../logo.jpg'; // Import your logo image here
+
+import { motion, useReducedMotion } from 'framer-motion';
+import { Youtube, ChevronDown, Play } from 'lucide-react';
+import logo from '../logo.jpg';
 
 const Hero = () => {
-  const [ref, inView] = useInView({
-    threshold: 0.1,
-    triggerOnce: true
-  });
+  const reduceMotion = useReducedMotion();
 
-  const letterAnimation = {
-    hidden: { y: 100, opacity: 0 },
-    visible: (i: number) => ({
-      y: 0,
-      opacity: 1,
-      transition: {
-        delay: i * 0.1,
-        duration: 0.8,
-        ease: [0.2, 0.65, 0.3, 0.9]
-      }
-    })
+  const youtubeLink =
+    'https://www.youtube.com/@YENOVAGAMING-06';
+
+  const scrollToNext = () => {
+    const hero = document.getElementById('yenova-hero');
+    hero?.nextElementSibling?.scrollIntoView({
+      behavior: reduceMotion ? 'instant' : 'smooth',
+      block: 'start',
+    });
   };
 
-  const youtubeLink = "https://www.youtube.com/@YENOVAGAMING-z4x";  // Replace with your YouTube channel URL
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-purple-800 to-blue-800">
-      {/* Animated background */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/30 via-black to-blue-900/30" />
-        <div className="absolute inset-0 bg-grid-pattern" />
-      </div>
+    <section
+      id="yenova-hero"
+      className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#05050d] px-5 py-28 sm:px-8"
+    >
+      {/* Lightweight gradient background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background: `
+            radial-gradient(
+              ellipse at 20% 20%,
+              rgba(124, 58, 237, 0.22),
+              transparent 50%
+            ),
+            radial-gradient(
+              ellipse at 85% 75%,
+              rgba(37, 99, 235, 0.18),
+              transparent 50%
+            )
+          `,
+        }}
+      />
 
-      {/* Animated grid lines */}
-      <div className="absolute inset-0 z-10">
-        {[...Array(20)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-full h-[1px] bg-purple-500/30"
-            initial={{ scaleX: 0 }}
-            animate={{
-              scaleX: [0, 1, 0],
-              opacity: [0, 0.5, 0],
-            }}
-            transition={{
-              duration: 3,
-              delay: i * 0.2,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-            style={{ top: `${(i + 1) * 5}%` }}
-          />
-        ))}
-      </div>
+      {/* Static futuristic grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.12]"
+        style={{
+          backgroundImage: `
+            linear-gradient(
+              rgba(139, 92, 246, 0.3) 1px,
+              transparent 1px
+            ),
+            linear-gradient(
+              90deg,
+              rgba(139, 92, 246, 0.3) 1px,
+              transparent 1px
+            )
+          `,
+          backgroundSize: '60px 60px',
+          maskImage:
+            'radial-gradient(ellipse at center, black, transparent 80%)',
+        }}
+      />
 
-      {/* Floating particles */}
-      <div className="absolute inset-0 z-10">
-        {[...Array(30)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-purple-500 rounded-full"
-            animate={{
-              x: [0, Math.random() * 400 - 200],
-              y: [0, Math.random() * 400 - 200],
-              scale: [1, Math.random() * 3],
-              opacity: [0.2, 0.8, 0.2],
-            }}
-            transition={{
-              duration: Math.random() * 5 + 3,
-              repeat: Infinity,
-              ease: "linear"
-            }}
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-          />
-        ))}
-      </div>
+      {/* Main content */}
+      <div className="relative mx-auto w-full max-w-6xl text-center">
 
-      {/* Content */}
-      <div ref={ref} className="relative z-20 text-center px-4">
-        {/* Circular Logo with up and down back-and-forth animation */}
-        <motion.img
-          src={logo}
-          alt="YENOVA GAMING Logo"
-          className="mx-auto mb-8 w-96 h-96 rounded-full object-cover"  // Increased size of the logo
-          initial={{ opacity: 0, scale: 0.5 }}
+        {/* Creator badge */}
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="mb-8 inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-5 py-2"
+        >
+          <span className="h-2 w-2 rounded-full bg-purple-400" />
+
+          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-purple-200 sm:text-xs">
+            Gaming • Streaming • Content
+          </span>
+        </motion.div>
+
+        {/* Logo */}
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.5, duration: 1 }}
-          animate={{
-            y: [0, -40, 0],  // Increased back-and-forth movement (negative value for the upward motion)
-            opacity: [0.8, 1, 0.8],  // Add subtle fade-in and fade-out effect
-          }}
           transition={{
-            duration: 3,   // Slower movement for smoothness
-            repeat: Infinity, // Loop the animation infinitely
-            ease: "easeInOut"
+            duration: 0.6,
+            ease: 'easeOut',
           }}
-          style={{
-            boxShadow: '0 0 25px 10px rgba(128, 0, 128, 0.7), 0 0 25px 10px rgba(0, 0, 255, 0.7)',  // Neon purple and blue shadow
-          }}
-        />
-
-        {/* Animated Name (YENOVA GAMING with flex layout) */}
-        <motion.div
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          className="mb-8"
+          className="relative mx-auto mb-10 w-fit"
         >
-          <div className="flex flex-col md:flex-row justify-center items-center">
-            {/* YENOVA word */}
-            <motion.div
-              className="text-6xl md:text-8xl font-bold text-transparent glitch mb-2 md:mb-0"
-              variants={letterAnimation}
-              custom={0}
-              style={{
-                background: 'linear-gradient(90deg, #A5D8FF, #3B82F6, #9B4D96)',
-                WebkitBackgroundClip: 'text',
-                backgroundClip: 'text',
-                animation: 'gradientMove 3s ease infinite',
-              }}
-              whileHover={{
-                scale: 1.2,
-                textShadow: '0 0 8px rgb(168, 85, 247)',
-                transition: { duration: 0.2 },
-              }}
-            >
-              YENOVA
-            </motion.div>
-
-            {/* GAMING word */}
-            <motion.div
-              className="text-6xl md:text-8xl font-bold text-transparent glitch"
-              variants={letterAnimation}
-              custom={1}
-              style={{
-                background: 'linear-gradient(90deg, #A5D8FF, #3B82F6, #9B4D96)',
-                WebkitBackgroundClip: 'text',
-                backgroundClip: 'text',
-                animation: 'gradientMove 3s ease infinite',
-              }}
-              whileHover={{
-                scale: 1.2,
-                textShadow: '0 0 8px rgb(168, 85, 247)',
-                transition: { duration: 0.2 },
-              }}
-            >
-              GAMING
-            </motion.div>
-          </div>
+          <motion.div
+            animate={
+              reduceMotion
+                ? { y: 0 }
+                : { y: [0, -8, 0] }
+            }
+            transition={{
+              duration: 5,
+              repeat: reduceMotion ? 0 : Infinity,
+              ease: 'easeInOut',
+            }}
+            className="relative rounded-full border-2 border-purple-400/50 p-2"
+            style={{
+              boxShadow:
+                '0 0 40px rgba(139, 92, 246, 0.22)',
+            }}
+          >
+            <img
+              src={logo}
+              alt="YENOVA GAMING Logo"
+              width={320}
+              height={320}
+              decoding="async"
+              fetchPriority="high"
+              className="h-40 w-40 rounded-full object-cover sm:h-56 sm:w-56 lg:h-72 lg:w-72"
+            />
+          </motion.div>
         </motion.div>
 
-        {/* Links to YouTube */}
+        {/* Main heading */}
+        <motion.h1
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.65,
+            delay: reduceMotion ? 0 : 0.15,
+            ease: 'easeOut',
+          }}
+          className="mb-5 flex flex-col items-center justify-center gap-1 text-[clamp(2.6rem,8vw,6.5rem)] font-black leading-none tracking-tight md:flex-row md:gap-5"
+        >
+          <span className="bg-gradient-to-r from-white via-blue-200 to-purple-400 bg-clip-text text-transparent">
+            YENOVA
+          </span>
+
+          <span className="bg-gradient-to-r from-purple-400 to-blue-500 bg-clip-text text-transparent">
+            GAMING
+          </span>
+        </motion.h1>
+
+        {/* Subtitle */}
+        <motion.p
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.5,
+            delay: reduceMotion ? 0 : 0.3,
+          }}
+          className="mx-auto mb-10 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-lg"
+        >
+          Level up your gaming experience. Epic gameplay,
+          exciting live streams and unforgettable moments.
+        </motion.p>
+
+        {/* Action buttons */}
         <motion.div
-          className="flex flex-col md:flex-row justify-center gap-6 mb-12"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.5,
+            delay: reduceMotion ? 0 : 0.4,
+          }}
+          className="mx-auto flex max-w-lg flex-col justify-center gap-4 sm:flex-row"
         >
           <a
-            href={youtubeLink}
+            href={`${youtubeLink}/live`}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative px-8 py-4 bg-purple-600 rounded-lg overflow-hidden hover:bg-purple-700 transition-colors"
+            className="flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-8 py-4 font-semibold text-white transition-transform duration-200 hover:-translate-y-1 active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="relative flex items-center gap-2 text-lg text-white">
-              <Twitch className="w-6 h-6" />
-              Watch Live
-            </span>
-            <motion.div
-              className="absolute inset-0 border-2 border-purple-500 rounded-lg"
-              animate={{
-                opacity: [0.5, 1, 0.5],
-                scale: [1, 1.05, 1],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            />
+            <Play className="h-5 w-5 fill-current" />
+            Watch Live
           </a>
 
           <a
-            href={youtubeLink}
+            href={`${youtubeLink}/videos`}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative px-8 py-4 bg-red-600 rounded-lg overflow-hidden hover:bg-red-700 transition-colors"
+            className="flex items-center justify-center gap-3 rounded-xl border border-white/15 bg-white/5 px-8 py-4 font-semibold text-white transition-colors duration-200 hover:border-purple-400/60 hover:bg-purple-500/10"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="relative flex items-center gap-2 text-lg text-white">
-              <Youtube className="w-6 h-6" />
-              Latest Videos
-            </span>
-            <motion.div
-              className="absolute inset-0 border-2 border-red-500 rounded-lg"
-              animate={{
-                opacity: [0.5, 1, 0.5],
-                scale: [1, 1.05, 1],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            />
+            <Youtube className="h-6 w-6 text-red-500" />
+            Latest Videos
           </a>
         </motion.div>
 
-        {/* Down Arrow */}
-        <motion.div
-          animate={{
-            y: [0, 10, 0],
-            opacity: [0.5, 1, 0.5],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer"
+        {/* Bottom decoration */}
+        <div className="mx-auto mt-12 h-px w-40 bg-gradient-to-r from-transparent via-purple-500/60 to-transparent" />
+
+        {/* Scroll button */}
+        <button
+          type="button"
+          onClick={scrollToNext}
+          aria-label="Scroll to next section"
+          className="mx-auto mt-8 flex h-12 w-12 items-center justify-center rounded-full border border-purple-500/30 bg-purple-500/5 text-purple-300 transition-colors hover:bg-purple-500/20 hover:text-white"
         >
-          <ChevronDown className="w-8 h-8 text-purple-500" />
-        </motion.div>
+          <ChevronDown className="h-6 w-6" />
+        </button>
       </div>
     </section>
   );

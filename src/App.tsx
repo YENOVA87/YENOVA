@@ -1,4 +1,6 @@
-import React from 'react';
+
+import { MotionConfig } from 'framer-motion';
+
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -9,25 +11,61 @@ import Footer from './components/Footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-black text-white">
-      <Navbar />
-      <div id="home">
-        <Hero />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#05050d] text-white">
+
+        <Navbar />
+
+        <main>
+          <div id="home">
+            <Hero />
+          </div>
+
+          <div
+            id="about"
+            style={{
+              contentVisibility: 'auto',
+              containIntrinsicSize: 'auto 700px',
+            }}
+          >
+            <About />
+          </div>
+
+          <div
+            id="content"
+            style={{
+              contentVisibility: 'auto',
+              containIntrinsicSize: 'auto 800px',
+            }}
+          >
+            <Content />
+          </div>
+
+          <div
+            id="stream"
+            style={{
+              contentVisibility: 'auto',
+              containIntrinsicSize: 'auto 700px',
+            }}
+          >
+            <Stream />
+          </div>
+
+          <div
+            id="contact"
+            style={{
+              contentVisibility: 'auto',
+              containIntrinsicSize: 'auto 600px',
+            }}
+          >
+            <Contact />
+          </div>
+        </main>
+
+        <Footer />
+
       </div>
-      <div id="about">
-        <About />
-      </div>
-      <div id="content">
-        <Content />
-      </div>
-      <div id="stream">
-        <Stream />
-      </div>
-      <div id="contact">
-        <Contact />
-      </div>
-      <Footer />
-    </div>
+    </MotionConfig>
   );
 }
 

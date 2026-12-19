@@ -1,99 +1,269 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { Calendar, Clock, Users, Star } from 'lucide-react';
+
+import { motion, useReducedMotion } from 'framer-motion';
+
+import {
+  Calendar,
+  Clock,
+  Users,
+  Gamepad2,
+  Radio,
+  Youtube,
+  Play,
+  Bell,
+  ArrowUpRight,
+} from 'lucide-react';
+
+import logo from '../logo.jpg';
+
+const youtubeLink =
+  'https://www.youtube.com/@YENOVAGAMING-06';
+
+// Update these details before your next stream
+const nextStream = {
+  date: 'To Be Announced',
+  time: 'Stay Tuned',
+  game: 'Upcoming Gaming Session',
+  event: 'Community Live Stream',
+};
 
 const Stream = () => {
-  const [ref, inView] = useInView({
-    threshold: 0.1,
-    triggerOnce: true
-  });
-
-  const nextStream = {
-    date: "August 3, 2025",
-    time: "6:00 PM IST",
-    game: "Euro Truck Simulator 2",
-    event: "Special Community Event"
-  };
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section id="stream" className="py-20 relative">
-      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-5" />
+    <section className="relative isolate overflow-hidden bg-[#080810] px-5 py-20 sm:px-8 lg:py-28">
 
-      <div className="container mx-auto px-4 relative">
+      {/* Lightweight background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background: `
+            radial-gradient(
+              ellipse at 15% 50%,
+              rgba(124, 58, 237, 0.12),
+              transparent 50%
+            ),
+            radial-gradient(
+              ellipse at 90% 50%,
+              rgba(37, 99, 235, 0.10),
+              transparent 50%
+            )
+          `,
+        }}
+      />
+
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-purple-500/40 to-transparent" />
+
+      <div className="mx-auto max-w-7xl">
+
+        {/* Section heading */}
         <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          initial={
+            reduceMotion ? false : { opacity: 0, y: 16 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.5,
+            ease: 'easeOut',
+          }}
+          className="mx-auto mb-14 max-w-3xl text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-8 neon-text glitch" data-text="Live Stream">
-            Live Stream
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-500/20 bg-red-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-red-300">
+            <Radio className="h-4 w-4" />
+            Streaming Zone
+          </span>
+
+          <h2 className="mb-5 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Live{' '}
+            <span className="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+              Stream
+            </span>
           </h2>
 
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Join me live for epic gaming sessions, community events, and exclusive content
+          <p className="text-base leading-relaxed text-gray-400 sm:text-lg">
+            Join me live for epic gaming sessions,
+            community events and exclusive content.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
+
+          {/* Stream schedule */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className="bg-gradient-to-br from-purple-900/30 to-blue-900/30 p-8 rounded-lg backdrop-blur-sm"
+            initial={
+              reduceMotion ? false : { opacity: 0, y: 16 }
+            }
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.5,
+              ease: 'easeOut',
+            }}
+            className="flex h-full flex-col rounded-2xl border border-purple-500/20 bg-[#11111e] p-6 sm:p-8"
           >
-            <h3 className="text-2xl font-bold mb-6">Next Stream</h3>
-            <div className="space-y-4">
-              <div className="flex items-center gap-4">
-                <Calendar className="w-6 h-6 text-purple-500" />
-                <span>{nextStream.date}</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <Clock className="w-6 h-6 text-purple-500" />
-                <span>{nextStream.time}</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <Star className="w-6 h-6 text-purple-500" />
-                <span>{nextStream.game}</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <Users className="w-6 h-6 text-purple-500" />
-                <span>{nextStream.event}</span>
-              </div>
+
+            <div className="mb-7 flex items-center justify-between gap-3">
+              <h3 className="text-2xl font-bold text-white">
+                Next Stream
+              </h3>
+
+              <span className="rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-300">
+                Upcoming
+              </span>
             </div>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="mt-8 w-full bg-purple-600 hover:bg-purple-700 text-white py-3 px-6 rounded-lg transition-colors"
+
+            <div className="space-y-3">
+
+              {[
+                {
+                  icon: Calendar,
+                  label: 'Stream Date',
+                  value: nextStream.date,
+                },
+                {
+                  icon: Clock,
+                  label: 'Stream Time',
+                  value: nextStream.time,
+                },
+                {
+                  icon: Gamepad2,
+                  label: 'Game',
+                  value: nextStream.game,
+                },
+                {
+                  icon: Users,
+                  label: 'Event',
+                  value: nextStream.event,
+                },
+              ].map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <div
+                    key={item.label}
+                    className="flex items-center gap-4 rounded-xl border border-white/5 bg-white/[0.025] p-4"
+                  >
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-500/10">
+                      <Icon className="h-5 w-5 text-purple-400" />
+                    </div>
+
+                    <div>
+                      <p className="mb-1 text-xs text-gray-500">
+                        {item.label}
+                      </p>
+
+                      <p className="text-sm font-semibold text-gray-200 sm:text-base">
+                        {item.value}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+
+            </div>
+
+            {/* Channel notification link */}
+            <a
+              href={youtubeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gaming-button mt-7 flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-4 font-semibold text-white"
             >
-              Set Reminder
-            </motion.button>
+              <Bell className="h-5 w-5" />
+              Subscribe for Updates
+            </a>
+
+            <p className="mt-3 text-center text-xs text-gray-500">
+              Subscribe and enable notifications on YouTube.
+            </p>
+
           </motion.div>
 
+          {/* Stream preview */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className="relative aspect-video rounded-lg overflow-hidden"
+            initial={
+              reduceMotion ? false : { opacity: 0, y: 16 }
+            }
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.5,
+              delay: reduceMotion ? 0 : 0.08,
+              ease: 'easeOut',
+            }}
+            className="relative isolate flex min-h-[400px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-purple-500/20 bg-[#0d0d19] p-8 text-center"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-blue-900/20" />
-            <img
-              src="https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&q=80"
-              alt="Stream Preview"
-              className="w-full h-full object-cover"
+
+            {/* Static gradient */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10"
+              style={{
+                background: `
+                  radial-gradient(
+                    circle at center,
+                    rgba(124, 58, 237, 0.22),
+                    transparent 65%
+                  )
+                `,
+              }}
             />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                className="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center cursor-pointer"
-              >
-                <div className="w-0 h-0 border-t-[10px] border-t-transparent border-l-[20px] border-l-white border-b-[10px] border-b-transparent ml-2" />
-              </motion.div>
+
+            {/* Static grid */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-grid-pattern opacity-40"
+            />
+
+            {/* Platform label */}
+            <div className="absolute left-5 top-5 flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2">
+              <Youtube className="h-4 w-4 text-red-400" />
+
+              <span className="text-xs font-semibold text-red-300">
+                YOUTUBE LIVE
+              </span>
             </div>
+
+            {/* Channel logo */}
+            <img
+              src={logo}
+              alt="YENOVA GAMING"
+              width={160}
+              height={160}
+              loading="lazy"
+              decoding="async"
+              className="mb-6 mt-8 h-28 w-28 rounded-full border-2 border-purple-400/40 object-cover sm:h-36 sm:w-36"
+            />
+
+            <h3 className="mb-3 text-2xl font-black tracking-wide text-white sm:text-3xl">
+              YENOVA GAMING
+            </h3>
+
+            <p className="mb-7 text-sm text-gray-400">
+              Your destination for epic live gaming.
+            </p>
+
+            {/* Functional live stream link */}
+            <a
+              href={`${youtubeLink}/streams`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gaming-button inline-flex items-center justify-center gap-3 rounded-xl bg-red-600 px-7 py-4 font-semibold text-white hover:bg-red-700"
+            >
+              <Play className="h-5 w-5 fill-current" />
+              Watch Live
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+
+            <span className="mt-4 text-xs text-gray-500">
+              Opens YouTube live stream
+            </span>
+
           </motion.div>
+
         </div>
+
       </div>
     </section>
   );

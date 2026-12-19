@@ -1,192 +1,232 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+
+import { useState, useEffect } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+} from 'framer-motion';
+
 import { Menu, X, Gamepad2 } from 'lucide-react';
+
+const menuItems = [
+  { name: 'Home', id: 'home' },
+  { name: 'About', id: 'about' },
+  { name: 'Content', id: 'content' },
+  { name: 'Stream', id: 'stream' },
+  { name: 'Contact', id: 'contact' },
+];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] =
+    useState(false);
 
-  // Handle scroll and update active section
+  const [activeSection, setActiveSection] =
+    useState('home');
+
+  const reduceMotion = useReducedMotion();
+
+  // Lightweight scroll listener
   useEffect(() => {
+    let frame = 0;
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-      // Check for active section
-      const sections = ['home', 'about', 'content', 'stream', 'contact'];
-      let currentSection = '';
-      sections.forEach((section) => {
-        const el = document.getElementById(section);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight / 2) {
-          currentSection = section;
-        }
+      if (frame) return;
+
+      frame = requestAnimationFrame(() => {
+        setIsScrolled(window.scrollY > 50);
+        frame = 0;
       });
-      setActiveSection(currentSection);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    handleScroll();
+
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
-  const menuItems = ['Home', 'About', 'Content', 'Stream', 'Contact'];
-
-  const navVariants = {
-    hidden: { y: -100, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: 'spring',
-        stiffness: 100,
-        damping: 15,
+  // Efficient active section detection
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
       },
-    },
-  };
+      {
+        root: null,
+        rootMargin: '-20% 0px -60% 0px',
+        threshold: 0,
+      }
+    );
 
-  const menuItemVariants = {
-    hidden: { opacity: 0, x: -20 },
-    visible: (i) => ({
-      opacity: 1,
-      x: 0,
-      transition: {
-        delay: i * 0.1,
-        type: 'spring',
-        stiffness: 100,
-      },
-    }),
-  };
+    menuItems.forEach(({ id }) => {
+      const section = document.getElementById(id);
 
-  const logoVariants = {
-    initial: { scale: 1, rotate: 0 },
-    hover: {
-      scale: 1.1,
-      rotate: 360,
-      transition: {
-        type: 'spring',
-        stiffness: 300,
-        damping: 15,
-      },
-    },
-  };
+      if (section) observer.observe(section);
+    });
 
-  const handleScrollToSection = (section) => {
-    const element = document.getElementById(section);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false); // Close mobile menu after clicking
-    }
+    return () => observer.disconnect();
+  }, []);
+
+  // Close mobile menu with Escape
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () =>
+      window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const handleScrollToSection = (section: string) => {
+    setActiveSection(section);
+    setIsMobileMenuOpen(false);
   };
 
   return (
     <motion.nav
-      variants={navVariants}
-      initial="hidden"
-      animate="visible"
-      className={`fixed w-full z-50 transition-all duration-500 ${
-        isScrolled
-          ? 'bg-black/90 backdrop-blur-lg py-4 shadow-lg shadow-purple-500/20'
-          : 'bg-transparent py-6'
-      }`}
+      initial={reduceMotion ? false : { y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
+      aria-label="Main navigation"
+      className={`fixed inset-x-0 top-0 z-50 border-b
+        transition-colors duration-300 ${
+          isScrolled || isMobileMenuOpen
+            ? 'border-purple-500/20 bg-[#080810]'
+            : 'border-transparent bg-transparent'
+        }`}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center">
-          {/* Logo with Animation */}
-          <motion.div
-            variants={logoVariants}
-            initial="initial"
-            whileHover="hover"
-            className="flex items-center gap-2 cursor-pointer"
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+
+        <div className="flex h-20 items-center justify-between">
+
+          {/* Brand logo */}
+          <a
+            href="#home"
+            onClick={() => handleScrollToSection('home')}
+            className="group flex items-center gap-3"
           >
-            <Gamepad2 className="w-8 h-8 text-purple-500" />
-            <span className="text-2xl font-bold bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10">
+              <Gamepad2
+                className="h-6 w-6 text-purple-400 transition-transform duration-300 motion-safe:group-hover:-rotate-12"
+              />
+            </div>
+
+            <span className="bg-gradient-to-r from-white via-purple-300 to-blue-400 bg-clip-text text-xl font-black tracking-widest text-transparent sm:text-2xl">
               YENOVA
             </span>
-          </motion.div>
+          </a>
 
-          {/* Desktop Menu */}
-          <motion.div className="hidden md:flex space-x-8">
-            {menuItems.map((item, i) => (
-              <motion.a
-                key={item}
-                custom={i}
-                variants={menuItemVariants}
-                initial="hidden"
-                animate="visible"
-                whileHover={{
-                  scale: 1.1,
-                  textShadow: '0 0 10px rgb(168, 85, 247)',
-                  transition: { duration: 0.2 },
-                }}
-                onClick={() => handleScrollToSection(item.toLowerCase())}
-                className={`text-gray-300 hover:text-white transition-colors relative group cursor-pointer neon-text glitch ${
-                  activeSection === item.toLowerCase() ? 'text-purple-500' : ''
+          {/* Desktop navigation */}
+          <div className="hidden items-center gap-7 md:flex">
+            {menuItems.map(({ name, id }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={() => handleScrollToSection(id)}
+                aria-current={
+                  activeSection === id ? 'location' : undefined
+                }
+                className={`group relative py-3 text-sm font-semibold tracking-wide transition-colors duration-200 ${
+                  activeSection === id
+                    ? 'text-purple-300'
+                    : 'text-gray-400 hover:text-white'
                 }`}
-                data-text={item}
               >
-                {item}
-                {/* Underline effect on hover */}
-                <motion.span
-                  className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-500"
-                  whileHover={{ width: '100%' }}
-                  transition={{ duration: 0.3 }}
-                />
-              </motion.a>
-            ))}
-          </motion.div>
+                {name}
 
-          {/* Mobile Menu Button */}
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-gray-300 hover:text-white"
+                <span
+                  className={`absolute inset-x-0 bottom-1 h-0.5 origin-left rounded-full bg-gradient-to-r from-purple-500 to-blue-500 transition-transform duration-200 ${
+                    activeSection === id
+                      ? 'scale-x-100'
+                      : 'scale-x-0 group-hover:scale-x-100'
+                  }`}
+                />
+              </a>
+            ))}
+          </div>
+
+          {/* Mobile menu button */}
+          <button
+            type="button"
+            aria-label={
+              isMobileMenuOpen ? 'Close menu' : 'Open menu'
+            }
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() =>
+              setIsMobileMenuOpen((previous) => !previous)
+            }
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-200 transition-colors hover:bg-purple-500/20 md:hidden"
           >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={isMobileMenuOpen ? 'close' : 'menu'}
-                initial={{ rotate: 0 }}
-                animate={{ rotate: isMobileMenuOpen ? 180 : 0 }}
-                exit={{ rotate: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-              </motion.div>
-            </AnimatePresence>
-          </motion.button>
+            {isMobileMenuOpen ? (
+              <X size={24} />
+            ) : (
+              <Menu size={24} />
+            )}
+          </button>
+
         </div>
 
-        {/* Mobile Menu */}
+        {/* Lightweight mobile navigation */}
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.4, ease: 'easeInOut' }}
-              className="md:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-lg border-t border-purple-500/20"
+              id="mobile-navigation"
+              initial={
+                reduceMotion ? false : { opacity: 0, y: -8 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              exit={{
+                opacity: 0,
+                y: reduceMotion ? 0 : -8,
+              }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.2,
+                ease: 'easeOut',
+              }}
+              className="absolute inset-x-0 top-full border-b border-purple-500/20 bg-[#080810] px-5 pb-5 pt-2 md:hidden"
             >
-              <div className="flex flex-col space-y-4 p-4">
-                {menuItems.map((item, i) => (
-                  <motion.a
-                    key={item}
-                    custom={i}
-                    variants={menuItemVariants}
-                    initial="hidden"
-                    animate="visible"
-                    whileHover={{
-                      x: 10,
-                      textShadow: '0 0 10px rgb(168, 85, 247)',
-                    }}
-                    onClick={() => handleScrollToSection(item.toLowerCase())}
-                    className="text-gray-300 hover:text-white transition-colors py-2 cursor-pointer neon-text glitch"
-                    data-text={item}
+              <div className="flex flex-col gap-2">
+                {menuItems.map(({ name, id }) => (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    onClick={() =>
+                      handleScrollToSection(id)
+                    }
+                    aria-current={
+                      activeSection === id
+                        ? 'location'
+                        : undefined
+                    }
+                    className={`rounded-xl px-5 py-3.5 text-sm font-semibold transition-colors ${
+                      activeSection === id
+                        ? 'border border-purple-500/30 bg-purple-500/10 text-purple-300'
+                        : 'text-gray-300 hover:bg-white/5 hover:text-white'
+                    }`}
                   >
-                    {item}
-                  </motion.a>
+                    {name}
+                  </a>
                 ))}
               </div>
             </motion.div>
           )}
         </AnimatePresence>
+
       </div>
     </motion.nav>
   );
