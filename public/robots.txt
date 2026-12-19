@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yenova.netlify.app/sitemap.xml
